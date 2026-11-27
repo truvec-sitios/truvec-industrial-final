@@ -282,20 +282,21 @@ section { scroll-margin-top: 150px; }
    teja del logo que se solapan). La tarjeta es el bloque centrado del texto. */
 .encabezado {
   position: relative; text-align: center;
-  padding: calc(var(--alto-cabecera) + clamp(44px, 8vh, 84px)) var(--gutter) calc(44px + clamp(40px, 7vh, 70px));
+  /* Cabecera baja (pedido de Henry, «acorta»): poco aire bajo el menú y sobre el alero. */
+  padding: calc(var(--alto-cabecera) + clamp(10px, 2vh, 20px)) var(--gutter) calc(44px + clamp(22px, 4vh, 36px));
   background: radial-gradient(120% 90% at 50% 0%, #ffffff, #ffffff 55%, var(--text-primary));
 }
 /* Alero: cumbrera gris mineral arriba y tres hileras de tejas */
 .encabezado::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 47px; border-top: 3px solid var(--border-color); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='44' viewBox='0 0 40 44'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23c85c55'/%3E%3Cstop offset='1' stop-color='%23a2423c'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d96d66'/%3E%3Cstop offset='1' stop-color='%23b54d47'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e88078'/%3E%3Cstop offset='1' stop-color='%23c85c55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 24h40v10a20 10 0 0 1-40 0z' fill='url%28%23a%29' stroke='%237f2f2a' stroke-width='1.2'/%3E%3Cpath d='M-20 12h40v10a20 10 0 0 1-40 0z' fill='url%28%23b%29' stroke='%238a3530' stroke-width='1.2'/%3E%3Cpath d='M20 12h40v10a20 10 0 0 1-40 0z' fill='url%28%23b%29' stroke='%238a3530' stroke-width='1.2'/%3E%3Cpath d='M0 0h40v10a20 10 0 0 1-40 0z' fill='url%28%23c%29' stroke='%238a3530' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center top / 40px 44px; }
-.encabezado-tarjeta { display: grid; justify-items: center; gap: 16px; max-width: 920px; margin: 0 auto; }
+.encabezado-tarjeta { display: grid; justify-items: center; gap: 10px; max-width: 920px; margin: 0 auto; }
 .migas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--suave); }
 .migas li + li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; vertical-align: middle; rotate: 45deg; background: var(--acento); }
 .migas a { text-decoration: none; }
 .migas a:hover { color: var(--hoja); }
 .migas [aria-current] { color: var(--texto); }
-.encabezado h1, .encabezado .encabezado-titulo { margin: 0; font: 600 clamp(52px, 8vw, 116px)/1 var(--titulos); letter-spacing: -.025em; color: var(--texto); }
+.encabezado h1, .encabezado .encabezado-titulo { margin: 0; font: 600 clamp(44px, 6vw, 88px)/1 var(--titulos); letter-spacing: -.025em; color: var(--texto); }
 /* Techito bajo el título: dos aguas en gris neblina y una ventana en blanco natural */
-.encabezado h1::after, .encabezado .encabezado-titulo::after { content: ""; display: block; width: 132px; height: 16px; margin: 20px auto 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='16' viewBox='0 0 132 16'%3E%3Cpath d='M0 14h46L66 2l20 12h46' fill='none' stroke='%23365452' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M60 14v-4h12v4' fill='none' stroke='%234b5550' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.encabezado h1::after, .encabezado .encabezado-titulo::after { content: ""; display: block; width: 132px; height: 16px; margin: 12px auto 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='16' viewBox='0 0 132 16'%3E%3Cpath d='M0 14h46L66 2l20 12h46' fill='none' stroke='%23365452' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M60 14v-4h12v4' fill='none' stroke='%234b5550' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
 .encabezado p:not(.encabezado-titulo) { margin: 0; max-width: 640px; font: italic 400 clamp(19px, 1.7vw, 23px)/1.45 var(--titulos); color: var(--suave); }
 
 /* Alero según el material de la ficha (src/producto.js pone la clase): policarbonato en
@@ -782,7 +783,7 @@ a.canal:hover { translate: 0 -3px; }
   body { font-size: 17px; }
   .barra { margin-top: 8px; padding: 6px 6px 6px 14px; gap: 8px; border-radius: 18px; }
   .logo img { height: 42px; }
-  .encabezado { padding-top: calc(var(--alto-cabecera) + 24px); }
+  .encabezado { padding-top: calc(var(--alto-cabecera) + 8px); padding-bottom: calc(44px + 20px); }
   .llamado-tarjeta { padding: 40px 18px; }
   .menu { padding-top: 126px; }
   .respaldo { padding: 22px 18px; }
