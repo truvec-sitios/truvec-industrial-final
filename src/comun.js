@@ -4,7 +4,7 @@
 // Cada página tiene <div id="cabecera"></div> y <div id="pie"></div>; este
 // archivo los llena, así el menú y el pie se cambian en un solo lugar.
 //   1. ÍCONOS          → dibujos <symbol> que se usan con <use href="#i-…">
-//   2. CABECERA        → franja de accesos y cápsula flotante: logo, menú con dos
+//   2. CABECERA        → cápsula flotante: logo, menú con dos
 //                        desplegables, WhatsApp y Cotizar
 //   3. PIE             → logo, cuatro columnas de enlaces y datos
 //   4. COMPORTAMIENTO  → abrir y cerrar desplegables y el menú del celular;
@@ -88,18 +88,8 @@ const EMPRESA = [
   ['sucursales', 'Sucursales', 'Mapa con las ciudades'],
 ];
 
-// Franja verde de arriba con tres accesos directos (pedido de Henry: «navpon»)
-const ACCESOS = [
-  ['sucursales.html', 'i-mano', 'Distribuidores'],
-  ['nosotros.html#instaladores', 'i-casco', 'Club del instalador'],
-  ['cotizar.html', 'i-factura', 'Cotizar'],
-];
-
 const cabecera = () => `
 <div class="cabecera-fija">
-<div class="franja">
-  ${ACCESOS.map(([href, ico, texto]) => `<a class="pastilla" href="${href}">${icono(ico)}${texto}</a>`).join('')}
-</div>
 <header class="barra">
   <a href="index.html" class="logo" aria-label="Truvec: ir al inicio"><img src="${LOGO}" alt="Truvec" width="91" height="56"></a>
   <nav class="menu" id="menu" aria-label="Menú principal">
@@ -125,6 +115,8 @@ const cabecera = () => `
         </div>`).join('')}
       </div>
     </div>
+    <a href="sucursales.html">Distribuidores</a>
+    <a href="nosotros.html#instaladores">Club del instalador</a>
     <a href="contacto.html" data-pagina="contacto">Contacto</a>
   </nav>
   <a class="barra-fono" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${icono('i-fono')}</a>

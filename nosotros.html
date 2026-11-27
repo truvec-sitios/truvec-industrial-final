@@ -23,7 +23,7 @@
   </div>
 </div>
 <!-- VIDEO INSTITUCIONAL (public/video/spot.mp4, 65 s, con sonido; spot-movil.mp4 en celular).
-     src/nosotros.js lo reproduce al verse y lo pausa en cuanto sale de la pantalla.
+     src/videoConSonido.js lo reproduce al verse y lo pausa en cuanto sale de la pantalla.
      El navegador sólo deja arrancar con sonido si la persona ya tocó la página: si no,
      arranca en silencio y el botón «Activar sonido» lo enciende. -->
 <section class="seccion oscura seccion-spot" aria-labelledby="spot-titulo">
@@ -67,6 +67,30 @@
     <figure class="mv-foto mv-mision-foto" data-entra><img src="/img/nuevas/empleado-mision.webp" alt="Empleada de Truvec con casco en la planta" loading="lazy" style="object-position: center 25%"></figure>
   </div>
   <p class="nota pendiente" style="text-align: center; margin-top: 40px">Textos de ejemplo: falta la misión y la visión oficiales.</p>
+</section>
+<!-- SEGUNDO VIDEO (public/video/tisaleo.mp4, 48 s, con sonido; tisaleo-movil.mp4 en celular),
+     después de misión y visión. Mismo reproductor que el de arriba (src/videoConSonido.js). -->
+<section class="seccion oscura seccion-spot" aria-labelledby="video2-titulo">
+  <header class="cabecera centrada" data-entra>
+    <p class="etiqueta">Llegó Truvec</p>
+    <h2 class="titulo" id="video2-titulo">Nueva generación <em>de cubiertas.</em></h2>
+    <p class="bajada">Desde Tisaleo para todo el país: calidad, ingenio y confianza en cada techo.</p>
+  </header>
+  <figure class="spot" data-entra>
+    <video class="spot-video" playsinline preload="none" poster="/video/tisaleo.webp" aria-label="Video de Truvec en Tisaleo">
+      <source src="/video/tisaleo-movil.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source src="/video/tisaleo.mp4" type="video/mp4">
+    </video>
+    <div class="spot-controles">
+      <button type="button" class="spot-boton spot-sonido" aria-pressed="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-sin-sonido"/></svg><span>Activar sonido</span>
+      </button>
+      <button type="button" class="spot-boton spot-pausa" aria-label="Pausar el video">
+        <svg class="ico" aria-hidden="true"><use href="#i-pausa"/></svg>
+      </button>
+    </div>
+    <div class="spot-avance" aria-hidden="true"><span></span></div>
+  </figure>
 </section>
 <section class="seccion gris-claro">
   <header class="cabecera"><p class="etiqueta">Lo que nos guía</p><h2 class="titulo">Tres <em>compromisos.</em></h2></header>

@@ -53,7 +53,6 @@
   --vino-3: var(--brand-secondary);
   --acento: var(--text-secondary);      /* detalles: rótulos, puntos, rayas de avance, cursivas */
   --acento-osc: var(--text-secondary);
-  --verde: var(--bg-primary);           /* franja de accesos de arriba */
   --hoja: var(--text-secondary);        /* palabras resaltadas de los títulos */
   --teja: #dc6c69;                      /* teja del logo (solo detalles del logo) */
   --gris-medio: var(--brand-detail);
@@ -75,7 +74,7 @@
   --gutter: clamp(16px, 5vw, 80px);
   --ancho: 1240px;
   --radio: 20px;
-  --alto-cabecera: 112px;  /* franja + cápsula del menú: el contenido empieza debajo */
+  --alto-cabecera: 90px;   /* cápsula del menú y su margen: el contenido empieza debajo */
   --titulos: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;   /* serifa Didone: astas gruesas y trazos finos */
 }
 /* Bloque alterno: mismas variables, en azul petróleo */
@@ -187,17 +186,12 @@ section { scroll-margin-top: 150px; }
 [data-entra] { opacity: 0; translate: 0 24px; transition: opacity .7s, translate .7s; }
 [data-entra].visto { opacity: 1; translate: 0 0; }
 
-/* 3. CABECERA: FRANJA DE ACCESOS, CÁPSULA FLOTANTE Y DESPLEGABLES ------------
+/* 3. CABECERA: CÁPSULA FLOTANTE Y DESPLEGABLES -----------------------------
    Distinta de los otros sitios: el menú es una cápsula translúcida, del color de la barra (#101B19), que flota
    sobre la página (se ve el video a través), con el logo final a la izquierda. La
    página actual lleva un punto gris neblina bajo su nombre; los desplegables caen como
    tarjetas redondeadas del ancho de la cápsula. */
 .cabecera-fija { position: fixed; z-index: 40; top: 0; left: 0; right: 0; }
-.franja { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 6px var(--gutter); background: var(--verde); }
-.pastilla { display: inline-flex; align-items: center; gap: 7px; color: #ecefe8; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .06em; transition: color .2s; }
-.pastilla .ico { width: 15px; height: 15px; color: var(--acento); }
-.pastilla + .pastilla::before { content: ""; width: 4px; height: 4px; margin-right: 9px; border-radius: 50%; background: rgba(255, 255, 255, .3); }
-.pastilla:hover { color: var(--acento); }
 .barra {
   position: relative; display: flex; align-items: center; gap: 14px;
   margin: 10px max(12px, calc((100% - var(--ancho)) / 2 - 24px)) 0; padding: 7px 7px 7px 20px; border-radius: 22px;
@@ -209,7 +203,7 @@ section { scroll-margin-top: 150px; }
 .menu { display: flex; align-items: center; gap: 4px; margin-inline: auto; }
 .menu > a, .desplegable > button {
   position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; border: 0; border-radius: 14px; background: none; cursor: pointer;
-  font: 600 15.5px/1.2 "Manrope", sans-serif; letter-spacing: .02em; color: #ecefe8; text-decoration: none; transition: background .2s, color .2s;
+  font: 600 15.5px/1.2 "Manrope", sans-serif; letter-spacing: .02em; color: #ecefe8; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s;
 }
 .menu > a:hover, .desplegable > button:hover { background: rgba(255, 255, 255, .07); color: #ecefe8; }
 .desplegable.abierto > button { background: rgba(170, 181, 178, .14); color: var(--acento); }
@@ -726,6 +720,12 @@ a.canal:hover { translate: 0 -3px; }
   .menu > a, .desplegable > button { padding-inline: 11px; font-size: 16px; }
   .barra-fono { display: none; }
 }
+/* Entre 1001 y 1100 px el menú lleva seis opciones: más juntas para caber en una fila */
+@media (max-width: 1100px) and (min-width: 1001px) {
+  .menu { gap: 0; }
+  .menu > a, .desplegable > button { padding-inline: 8px; font-size: 14.5px; }
+  .barra .boton-cotizar { padding-inline: 18px; }
+}
 @media (max-width: 1100px) {
   .linea-tiempo { grid-template-columns: repeat(2, 1fr); }
   .pie-arriba { grid-template-columns: repeat(3, 1fr); }
@@ -780,10 +780,6 @@ a.canal:hover { translate: 0 -3px; }
 }
 @media (max-width: 640px) {
   body { font-size: 17px; }
-  .franja { justify-content: center; gap: 10px; padding: 6px 8px; }
-  .pastilla { font-size: 12px; letter-spacing: .03em; }
-  .pastilla .ico { display: none; }
-  .pastilla + .pastilla::before { margin-right: 6px; }
   .barra { margin-top: 8px; padding: 6px 6px 6px 14px; gap: 8px; border-radius: 18px; }
   .logo img { height: 42px; }
   .encabezado { padding-top: calc(var(--alto-cabecera) + 24px); }
@@ -842,12 +838,6 @@ a.canal:hover { translate: 0 -3px; }
   .escena-planta .cap-inicio { top: calc(120px + 3vh); }
   .acciones-movil { padding-inline: max(var(--gutter), calc((100% - var(--ancho)) / 2)); }
   .acciones-movil .botones { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; }
-}
-/* Celulares muy angostos (320–360 px): los botones de la franja verde caben en una línea. */
-@media (max-width: 360px) {
-  .pastilla { font-size: 11px; white-space: nowrap; }
-  .franja { gap: 6px; }
-  .pastilla + .pastilla::before { margin-right: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
