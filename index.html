@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- INICIO (truvec-pages-video-alternativo: sitio café con videos normales)
+  Copia del sitio café (tejas2-pages-scroll-cafe) con los mismos tres videos, que ahora se
+  reproducen solos, sin sonido y en bucle (no avanzan con el scroll). Las leyendas se turnan
+  según el tiempo del video (src/inicio.js). Videos originales en fuentes/ (no se publican).
+  1. Portada: public/video/portada.mp4 (fabricación de la teja) y sus tres leyendas;
+     luego la banda de cifras y, en celular, los botones bajo las cifras.
+  2. «Truvec lo tiene todo»: fila de íconos que lleva a cada producto
+  3. Polipropileno: public/video/poli.mp4 (rodillos y lámina que se alarga)
+  4. Materiales (vino): menú de pestañas con vitrina por material
+  5. Instaladores: opiniones de ejemplo
+  6. Sucursales: el mismo mapa de sucursales.html
+  7. Llamado final a cotizar
+  8. La planta: public/video/planta.mp4 (prensa, láminas y el equipo)
+  Menú, pie y botón de WhatsApp: src/comun.js. Estilos: src/style.css. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Truvec · Techos que duran</title>
+  <meta name="description" content="Techos de PVC, policarbonato y polipropileno de Truvec, de IFT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-pagina="inicio">
+<div id="cabecera"></div>
+<main>
+<!-- 1. PORTADA: video sin sonido y en bucle; las leyendas se turnan con su tiempo.
+     data-vueltas → cuántas vueltas del video dura el ciclo de leyendas (aquí 2: la
+     primera vuelta entera muestra el título; en la segunda pasan las otras dos).
+     Cada .cap se ve en su tramo data-tramo="inicio,fin" del ciclo (0 = inicio, 1 = final). -->
+<section class="portada">
+  <div class="escena escena-portada" data-vueltas="2">
+    <video muted playsinline preload="auto" poster="/video/portada.webp" aria-label="Fabricación de una teja de PVC en la planta de Truvec">
+      <source src="/video/portada-movil.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source src="/video/portada.mp4" type="video/mp4">
+    </video>
+    <div class="velo"></div>
+    <div class="cap cap-inicio" data-tramo="0,0.5">
+      <h1>Techos que <em>duran.</em></h1>
+      <p class="bajada">Láminas que no se oxidan, resisten la lluvia y el sol, y se instalan sin complicaciones.</p>
+      <div class="botones">
+        <a class="boton" href="cotizar.html">Cotizar un techo <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <a class="boton boton-vidrio" href="productos.html">Ver productos</a>
+      </div>
+    </div>
+    <div class="cap cap-lado cap-der" data-tramo="0.55,0.8">
+      <h2>Manos expertas</h2>
+      <p class="cap-texto">Los operarios ajustan cada rollo para que la lámina salga pareja.</p>
+    </div>
+    <div class="cap cap-lado" data-tramo="0.82,1">
+      <h2>Láminas <span class="acento">resistentes.</span></h2>
+      <p class="cap-texto">Tejas de PVC y láminas transparentes, de la planta a la sucursal.</p>
+      <a class="boton" href="productos.html">Ver productos <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </div>
+  </div>
+  <div class="respaldo">
+    <div><b data-cuenta="20" data-antes="+">+20</b><span>Años fabricando techos</span></div>
+    <div><b data-cuenta="20">20</b><span>Ciudades con sucursal</span></div>
+    <div><b data-cuenta="5">5</b><span>Colores de teja de PVC</span></div>
+    <p class="pendiente">Cifras de ejemplo: falta confirmarlas.</p>
+  </div>
+  <!-- Sólo en celular: los botones y ventajas de la portada bajan aquí, bajo las cifras,
+       para que el video se vea despejado. -->
+  <div class="acciones-movil">
+    <div class="botones">
+      <a class="boton" href="cotizar.html">Cotizar un techo <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <a class="boton boton-vidrio" href="productos.html">Ver productos</a>
+    </div>
+    <ul class="ventajas-movil">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg>No se oxida</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Asesoría por WhatsApp</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Entrega en sucursal</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. TRUVEC LO TIENE TODO: cada ícono abre su producto o categoría -->
+<section class="seccion tiene-todo">
+  <h2>Truvec lo tiene todo</h2>
+  <ul>
+    <li><a href="producto.html?id=teja-colonial-pvc"><svg aria-hidden="true"><use href="#t-teja"/></svg>Tejas<br>de PVC</a></li>
+    <li><a href="producto.html?id=policarbonato-alveolar"><svg aria-hidden="true"><use href="#t-alveolar"/></svg>Policarbonato<br>alveolar</a></li>
+    <li><a href="productos.html#pp"><svg aria-hidden="true"><use href="#t-polipropileno"/></svg>Láminas de<br>polipropileno</a></li>
+    <li><a href="producto.html?id=cumbrera-pvc"><svg aria-hidden="true"><use href="#t-cumbrera"/></svg>Cumbreras</a></li>
+    <li><a href="productos.html"><svg aria-hidden="true"><use href="#t-mas"/></svg>Ver todo</a></li>
+  </ul>
+</section>
+
+<!-- 3. POLIPROPILENO: tres videos seguidos en public/video/poli.mp4 (34 s): polimedio
+     (rodillos, 0–2 s), medioes (colores de PVC, policarbonato y polipropileno que se dobla
+     en la mano, 2–28 s) y poli1 (pérgola con láminas translúcidas, 28–34 s).
+     «Materia prima elegida» va hasta que aparece el polipropileno rojo (16 s, 0,46 del
+     video) y «Se dobla, no se quiebra» acompaña la lámina que se dobla y la pérgola.
+     Los textos van arriba para no tapar la lámina. Originales en fuentes/. -->
+<section class="escena escena-pp" data-vueltas="1">
+  <video muted playsinline preload="metadata" poster="/video/poli.webp" aria-label="Fabricación de láminas de polipropileno en la planta">
+    <source src="/video/poli-movil.mp4" type="video/mp4" media="(max-width: 767px)">
+    <source src="/video/poli.mp4" type="video/mp4">
+  </video>
+  <div class="velo"></div>
+  <div class="cap cap-lado" data-tramo="0,0.45">
+    <h2>Materia prima elegida</h2>
+    <p class="cap-texto">La resina se selecciona antes de entrar a la línea de producción.</p>
+  </div>
+  <div class="cap cap-inicio" data-tramo="0.47,1">
+    <p class="etiqueta">Polipropileno Truvec</p>
+    <h2 class="titulo grande">Se dobla, <em>no se quiebra.</em></h2>
+    <p class="bajada">Liviano, flexible y rendidor: más techo por menos inversión.</p>
+    <a class="boton" href="producto.html?id=teja-polipropileno">Ver el polipropileno <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+  </div>
+</section>
+
+<!-- 4. MATERIALES (vino): menú de pestañas a la izquierda y vitrina a la derecha.
+     Las pestañas cambian solas cada 7 s hasta que se toca una (src/inicio.js); con
+     «movimiento reducido» no cambian solas. El brillo de fondo toma el color del material. -->
+<section class="seccion oscura materiales" id="materiales">
+  <header class="cabecera">
+    <p class="etiqueta">Materiales</p>
+    <h2 class="titulo">Un material <em>para cada techo.</em></h2>
+    <p class="bajada">Color que no se oxida, luz que entra o más metros por menos: cada techo empieza por elegir el material.</p>
+  </header>
+  <div class="vitrina">
+  <div class="pestanas" role="tablist" aria-label="Materiales">
+    <button class="pestana" id="pestana-pvc" role="tab" aria-controls="panel-pvc" aria-selected="true" tabindex="0" style="--c: var(--pvc)">
+      <span class="pestana-icono"><svg class="ico" aria-hidden="true"><use href="#i-teja"/></svg></span>
+      <span class="pestana-nombre">Teja de PVC</span>
+      <span class="pestana-lema">Color que no se oxida</span>
+      <span class="pestana-avance" aria-hidden="true"></span>
+    </button>
+    <button class="pestana" id="pestana-pc" role="tab" aria-controls="panel-pc" aria-selected="false" tabindex="-1" style="--c: var(--pc)">
+      <span class="pestana-icono"><svg class="ico" aria-hidden="true"><use href="#i-luz"/></svg></span>
+      <span class="pestana-nombre">Policarbonato</span>
+      <span class="pestana-lema">Techo que deja pasar la luz</span>
+      <span class="pestana-avance" aria-hidden="true"></span>
+    </button>
+    <button class="pestana" id="pestana-pp" role="tab" aria-controls="panel-pp" aria-selected="false" tabindex="-1" style="--c: var(--pp)">
+      <span class="pestana-icono"><svg class="ico" aria-hidden="true"><use href="#i-onda"/></svg></span>
+      <span class="pestana-nombre">Polipropileno</span>
+      <span class="pestana-lema">Más techo por menos</span>
+      <span class="pestana-avance" aria-hidden="true"></span>
+    </button>
+  </div>
+    <article class="vitrina-panel" id="panel-pvc" role="tabpanel" aria-labelledby="pestana-pvc" style="--c: var(--pvc)">
+      <div class="vitrina-fotos">
+        <img class="vitrina-foto foto-a" src="/img/material/pvc1.webp" alt="Teja de PVC color terracota" loading="lazy">
+        <img class="vitrina-foto foto-b" src="/img/material/pvc-fabrica.webp" alt="Láminas de teja de PVC roja recién formadas en la planta" loading="lazy">
+      </div>
+      <div class="vitrina-texto">
+        <p class="vitrina-num">01 / 03</p>
+        <h3>Teja de PVC</h3>
+        <p class="vitrina-frase">Perfil de teja colonial para casas y locales, en zonas de mucha humedad.</p>
+        <ul class="vitrina-ventajas">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>No se oxida: soporta la humedad sin corroerse.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Flexiona con el granizo y vuelve a su forma.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Colores: terracota, rojo, verde, azul y gris.</li>
+        </ul>
+        <p class="vitrina-usos"><span><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg>Casas y locales</span><span><svg class="ico" aria-hidden="true"><use href="#i-gota"/></svg>Zonas húmedas</span></p>
+        <div class="botones">
+          <a class="boton" href="producto.html?id=teja-colonial-pvc">Ver la teja <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a class="boton boton-vidrio" href="cotizar.html">Cotizar</a>
+        </div>
+      </div>
+    </article>
+    <article class="vitrina-panel" id="panel-pc" role="tabpanel" aria-labelledby="pestana-pc" style="--c: var(--pc)" hidden>
+      <div class="vitrina-fotos">
+        <img class="vitrina-foto foto-a" src="/img/material/pc-colores.webp" alt="Planchas de policarbonato de colores" loading="lazy">
+        <img class="vitrina-foto foto-b" src="/img/material/pc-planchas.webp" alt="Plancha de policarbonato alveolar transparente" loading="lazy">
+      </div>
+      <div class="vitrina-texto">
+        <p class="vitrina-num">02 / 03</p>
+        <h3>Policarbonato</h3>
+        <p class="vitrina-frase">Cubre de la lluvia y deja pasar la luz: para patios, garajes y pérgolas.</p>
+        <ul class="vitrina-ventajas">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Plancha con celdas internas, liviana y resistente.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Se carga y se instala con facilidad.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Disponible en varios colores.</li>
+        </ul>
+        <p class="vitrina-usos"><span><svg class="ico" aria-hidden="true"><use href="#i-garaje"/></svg>Garajes y pérgolas</span><span><svg class="ico" aria-hidden="true"><use href="#i-luz"/></svg>Patios y tragaluces</span></p>
+        <div class="botones">
+          <a class="boton" href="producto.html?id=policarbonato-alveolar">Ver el policarbonato <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a class="boton boton-vidrio" href="cotizar.html">Cotizar</a>
+        </div>
+      </div>
+    </article>
+    <article class="vitrina-panel" id="panel-pp" role="tabpanel" aria-labelledby="pestana-pp" style="--c: var(--pp)" hidden>
+      <div class="vitrina-fotos">
+        <img class="vitrina-foto foto-a" src="/img/material/pp.webp" alt="Teja de polipropileno" loading="lazy">
+        <img class="vitrina-foto foto-b" src="/img/material/pp-translucida.webp" alt="Techo de teja translúcida de polipropileno" loading="lazy">
+      </div>
+      <div class="vitrina-texto">
+        <p class="vitrina-num">03 / 03</p>
+        <h3>Polipropileno</h3>
+        <p class="vitrina-frase">Liviano y rendidor: la opción para ampliar o cubrir bodegas sin gastar de más.</p>
+        <ul class="vitrina-ventajas">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Perfil trapezoidal con acabado mate.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Flexible: se dobla sin quebrarse.</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Rinde más techo por menos inversión.</li>
+        </ul>
+        <p class="vitrina-usos"><span><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg>Viviendas y ampliaciones</span><span><svg class="ico" aria-hidden="true"><use href="#i-bodega"/></svg>Bodegas</span></p>
+        <div class="botones">
+          <a class="boton" href="producto.html?id=teja-polipropileno">Ver el polipropileno <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a class="boton boton-vidrio" href="cotizar.html">Cotizar</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 5. INSTALADORES: opiniones de ejemplo (antes en nosotros.html) -->
+<section class="seccion blanca">
+  <header class="cabecera centrada">
+    <p class="etiqueta">Instaladores</p>
+    <h2 class="titulo">Lo que cuentan quienes instalan</h2>
+    <p class="bajada">Opiniones de ejemplo: cambiar por las de instaladores reales del club.</p>
+  </header>
+  <div class="opiniones">
+    <figure class="opinion" data-entra>
+      <blockquote>«La teja de PVC es liviana y se corta fácil. Un techo de casa se termina en menos días que con fibrocemento.»</blockquote>
+      <figcaption><span class="inicial">JM</span><b>Jorge M.</b><small>Instalador · Ambato</small></figcaption>
+    </figure>
+    <figure class="opinion" data-entra>
+      <blockquote>«En la sucursal me dan la ficha técnica y me ayudan a calcular las láminas y las cumbreras. Así no sobra material.»</blockquote>
+      <figcaption><span class="inicial">LC</span><b>Lucía C.</b><small>Maestra de obra · Loja</small></figcaption>
+    </figure>
+    <figure class="opinion" data-entra>
+      <blockquote>«En la costa el zinc se oxida rápido. Con PVC los clientes ya no me llaman por goteras.»</blockquote>
+      <figcaption><span class="inicial">RP</span><b>Raúl P.</b><small>Contratista · Manta</small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6. SUCURSALES: el mismo mapa de sucursales.html (src/mapaSucursales.js) -->
+<section id="mapa" class="seccion mapa">
+  <header class="cabecera">
+    <p class="etiqueta">Sucursales</p>
+    <h2 class="titulo">Truvec en <em>todo el país.</em></h2>
+    <p class="bajada">Elegir una ciudad para ver su dirección y escribir por WhatsApp.</p>
+  </header>
+  <div class="mapa-rejilla">
+    <div class="mapa-lienzo">
+      <div class="mapa-mapa" role="region" aria-label="Mapa de sucursales de Truvec en Ecuador"></div>
+      <nav class="mapa-ruta" aria-label="Nivel del mapa"></nav>
+      <button type="button" class="mapa-volver" hidden>← Todo Ecuador</button>
+      <p class="mapa-estado" role="status">Cargando el mapa…</p>
+      <article class="mapa-ficha" aria-live="polite" hidden></article>
+    </div>
+    <aside class="mapa-lista" aria-label="Lista de sucursales">
+      <p class="mapa-lista-total">Sucursales</p>
+      <ul></ul>
+    </aside>
+  </div>
+  <p class="nota">Salvo Quito, las sucursales son ubicaciones de demostración. Límites: INEC 2024.</p>
+</section>
+
+<!-- 7. LLAMADO FINAL -->
+<section class="llamado">
+  <div class="llamado-tarjeta" style="--foto: url(/img/nuevas/bodega-laminas.webp)">
+    <div class="llamado-caja">
+      <p class="rotulo">Cotizar</p>
+      <h2>¿Cuántas láminas lleva el techo?</h2>
+      <p>El cotizador da el área y la cantidad de partida; ventas confirma precio y entrega.</p>
+    </div>
+    <div class="llamado-acciones">
+      <div class="botones">
+        <a class="boton" href="cotizar.html">Cotizar ahora</a>
+        <a class="boton boton-vidrio" href="contacto.html">Hablar con ventas</a>
+      </div>
+      <small><svg class="ico" aria-hidden="true"><use href="#i-fono"/></svg>Respuesta por WhatsApp en horario de oficina</small>
+    </div>
+  </div>
+</section>
+
+<!-- 8. LA PLANTA (public/video/planta.mp4, 6 s): «Formado a presión» mientras se ve la
+     prensa y «Calidad Truvec» cuando aparece el equipo. -->
+<section class="escena escena-planta" data-vueltas="1">
+  <video muted playsinline preload="metadata" poster="/video/planta.webp" aria-label="Planta de Truvec: prensa, láminas de policarbonato y el equipo">
+    <source src="/video/planta-movil.mp4" type="video/mp4" media="(max-width: 767px)">
+    <source src="/video/planta.mp4" type="video/mp4">
+  </video>
+  <div class="velo"></div>
+  <div class="cap cap-lado" data-tramo="0,0.4">
+    <h2>Formado a presión</h2>
+    <p class="cap-texto">Las prensas dan a cada lámina su perfil exacto.</p>
+  </div>
+  <div class="cap cap-lado" data-tramo="0.48,1">
+    <h2>Calidad <span class="acento">Truvec</span></h2>
+    <a class="boton" href="nosotros.html">Conocer la empresa <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+  </div>
+</section>
+</main>
+<div id="pie"></div>
+<script type="module" src="/src/inicio.js"></script>
+</body>
+</html>
