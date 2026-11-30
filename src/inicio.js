@@ -7,6 +7,7 @@
 import { $, $$ } from './comun.js';
 import { WHATSAPP } from './datos.js';
 import { gsap } from 'gsap';
+import { reproducir } from './reproducir.js';
 
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -54,7 +55,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // Las leyendas .cap se turnan según el avance de un ciclo que dura
 // data-vueltas vueltas del video: cada una se ve en su tramo
 // data-tramo="inicio,fin" (0 = comienzo del ciclo, 1 = final).
-// Con «movimiento reducido» el video no arranca y queda la primera leyenda.
+// Con «movimiento reducido» el video corre igual y las leyendas cambian sin deslizarse.
 // ---------------------------------------------------------------------------
 // Envuelve cada palabra de los títulos de las escenas en <span class="palabra"><span>…
 // para que suba desde una ranura (overflow: hidden) cuando aparece su leyenda.
@@ -95,6 +96,8 @@ $$('.escena').forEach((escena) => {
     if (l.visible === si) return;
     l.visible = si;
     gsap.killTweensOf([l.el, ...l.palabras]);
+    // Con «movimiento reducido» las leyendas se turnan sin deslizarse.
+    if (quieto) return gsap.set(l.el, { autoAlpha: si ? 1 : 0 });
     if (si) {
       gsap.fromTo(l.el, { autoAlpha: 0, x: l.desde }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'power2.out' });
       if (l.palabras.length) gsap.fromTo(l.palabras, { yPercent: 110 }, { yPercent: 0, duration: 0.8, stagger: 0.07, ease: 'power3.out', delay: 0.1 });
@@ -106,7 +109,7 @@ $$('.escena').forEach((escena) => {
     if (!l.visible) gsap.set(l.el, { autoAlpha: 0 });
     else if (l.palabras.length) gsap.from(l.palabras, { yPercent: 110, duration: 0.9, stagger: 0.08, ease: 'power3.out', delay: 0.2 });
   });
-  if (quieto) return;
+  // El video corre también con «movimiento reducido» (pedido de Henry, 2026-11-30).
   if (portada) document.body.classList.add('wa-oculto');
 
   // En cada cuadro: se cuenta la vuelta (el tiempo vuelve a 0 al repetirse el
@@ -127,7 +130,7 @@ $$('.escena').forEach((escena) => {
   video.loop = true;
   video.addEventListener('play', () => { cancelAnimationFrame(cuadro); seguir(); });
   video.addEventListener('pause', () => cancelAnimationFrame(cuadro));
-  new IntersectionObserver(([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause()), { threshold: 0.2 }).observe(escena);
+  new IntersectionObserver(([e]) => (e.isIntersecting ? reproducir(video) : video.pause()), { threshold: 0.2 }).observe(escena);
 });
 
 // ---------------------------------------------------------------------------
